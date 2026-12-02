@@ -122,8 +122,18 @@ def validate_skill(skill_dir):
     return problems
 
 
+def skill_bodies(skill_dir):
+    """Yield the citable text of a skill: SKILL.md up to its source list, then each reference file."""
+    yield "SKILL.md", body_without_source((skill_dir / "SKILL.md").read_text(encoding="utf-8"))
+    for reference in sorted((skill_dir / "references").glob("*.md")):
+        yield f"references/{reference.name}", body_without_source(reference.read_text(encoding="utf-8"))
+
+
 def body_citations(skill_dir):
-    return find_citations(body_without_source((skill_dir / "SKILL.md").read_text(encoding="utf-8")))
+    cited = set()
+    for _, body in skill_bodies(skill_dir):
+        cited |= find_citations(body)
+    return cited
 
 
 def compare_languages(en_dirs, ja_dirs):

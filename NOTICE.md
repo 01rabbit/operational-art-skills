@@ -10,7 +10,7 @@ Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Chapter
 
 ## US Army doctrine
 
-Headquarters, Department of the Army: ADP 2-0 *Intelligence* (2026), ADP 3-0 *Operations* (2025), ADP 3-13 *Information* (2023), ADP 3-37 *Protection* (2026), ADP 3-90 *Offense and Defense* (2019), ADP 5-0 *The Operations Process* (2019), ADP 6-0 *Command and Control* (2026), FM 3-0 *Operations* (2025), FM 3-12 *Cyberspace and Electromagnetic Warfare Operations* (2025), FM 5-0 *Planning and Orders Production* (2024).
+Headquarters, Department of the Army: ADP 2-0 *Intelligence* (2026), ADP 3-0 *Operations* (2025), ADP 3-13 *Information* (2023), ADP 3-37 *Protection* (2026), ADP 3-90 *Offense and Defense* (2019), ADP 5-0 *The Operations Process* (2019), ADP 6-0 *Command and Control* (2026), FM 3-0 *Operations* (2025), FM 3-12 *Cyberspace and Electromagnetic Warfare Operations* (2025), FM 5-0 *Planning and Orders Production* (2024, incl. Change 1 of 2025).
 
 Each is marked "Approved for public release; distribution is unlimited." As works of the US Government they are not subject to copyright in the United States (17 U.S.C. 105). Third-party material reproduced in these publications with permission (for example, historical vignettes and epigraphs) is not used here. Citing these publications does not imply endorsement by the US Army or the Department of Defense.
 

@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import SKILLS_DIR, body_without_source, find_citations  # noqa: E402
+from check import SKILLS_DIR, find_citations, skill_bodies  # noqa: E402
 
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
          "XI": 11, "XII": 12, "XIII": 13}
@@ -97,13 +97,20 @@ def main():
     corpus = normalize("\n".join(texts.values()))
     problems = 0
     for skill_dir in sorted(path for path in SKILLS_DIR.iterdir() if path.is_dir()):
-        body = body_without_source((skill_dir / "SKILL.md").read_text(encoding="utf-8"))
-        for key in sorted(find_citations(body)):
-            problem = check_key(key, texts, verses)
-            if problem:
-                problems += 1
-                print(f"NG  {skill_dir.name}: {key}: {problem}")
-        for line in body.splitlines():
+        for file_name, body in skill_bodies(skill_dir):
+            problems += check_body(f"{skill_dir.name}/{file_name}", body, texts, verses, corpus)
+    print("OK  すべての引用を原文で確認しました" if not problems else f"{problems} 件の問題があります")
+    return 1 if problems else 0
+
+
+def check_body(label, body, texts, verses, corpus):
+    problems = 0
+    for key in sorted(find_citations(body)):
+        problem = check_key(key, texts, verses)
+        if problem:
+            problems += 1
+            print(f"NG  {label}: {key}: {problem}")
+    for line in body.splitlines():
             for match in QUOTE.finditer(line):
                 quote = match.group(1) or match.group(2)
                 if len(quote.split()) < MIN_QUOTE_WORDS or not cites_checkable_source(line[match.end():]):
@@ -111,9 +118,8 @@ def main():
                 parts = [normalize(part).strip(" .,") for part in quote.split("...")]
                 if not all(part in corpus for part in parts if part):
                     problems += 1
-                    print(f"NG  {skill_dir.name}: 引用が原文に見つかりません: \"{quote}\"")
-    print("OK  すべての引用を原文で確認しました" if not problems else f"{problems} 件の問題があります")
-    return 1 if problems else 0
+                    print(f"NG  {label}: 引用が原文に見つかりません: \"{quote}\"")
+    return problems
 
 
 if __name__ == "__main__":

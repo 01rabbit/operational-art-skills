@@ -2,11 +2,11 @@
 
 English | [日本語](README.ja.md)
 
-A set of Claude skills that applies operational art to cybersecurity and business: how to turn a goal into a sequence of operations, how to frame a problem before planning it, how to take and keep the initiative, how to build a defense, how to read an opponent's campaign, and how to delegate.
+A set of Claude skills that applies operational art to cybersecurity and business: how to turn a goal into a sequence of operations, how to frame a problem before planning it, how to take and keep the initiative, how to build a defense, how to read an opponent's campaign, how to delegate, and how to plan and decide in detail.
 
 The skills draw on four kinds of sources and keep them apart:
 
-- Current US Army doctrine, read in December 2026: ADP 3-0 *Operations* (2025), ADP 5-0 *The Operations Process*, ADP 6-0 *Command and Control* (July 2026), ADP 3-90 *Offense and Defense*, ADP 3-37 *Protection* (2026), ADP 2-0 *Intelligence* (2026), ADP 3-13 *Information*, FM 3-0 *Operations* (2025), FM 5-0 *Planning and Orders Production* (2024), and FM 3-12 *Cyberspace and Electromagnetic Warfare Operations* (2025)
+- Current US Army doctrine, read in December 2026: ADP 3-0 *Operations* (2025), ADP 5-0 *The Operations Process*, ADP 6-0 *Command and Control* (July 2026), ADP 3-90 *Offense and Defense*, ADP 3-37 *Protection* (2026), ADP 2-0 *Intelligence* (2026), ADP 3-13 *Information*, FM 3-0 *Operations* (2025), FM 5-0 *Planning and Orders Production* (2024, incl. Change 1 of 2025), and FM 3-12 *Cyberspace and Electromagnetic Warfare Operations* (2025)
 - Joint doctrine: JP 5-0 *Joint Planning* (December 2020), for operational design, center-of-gravity analysis, and red teams
 - The *Handbook of Military Sciences* (Springer, 2026, CC BY 4.0), for the academic critique of operational art and of military cyber operations
 - Sun Tzu, *The Art of War*, in Lionel Giles's 1910 translation
@@ -23,7 +23,8 @@ It is a companion to [military-sciences-skills](https://github.com/01rabbit/mili
 | [initiative-and-tempo](skills/initiative-and-tempo/SKILL.md) | Decide how to take and keep the initiative and how fast to move: incident response tempo, acting on incomplete information, exploiting success, transitions, reserves |
 | [defense-in-depth](skills/defense-in-depth/SKILL.md) | Design or review a defense with the characteristics and types of the defense, the protection principles, mission thread defense, threat hunting, and the legal limits of active defense in the US and Japan |
 | [adversary-campaign-analysis](skills/adversary-campaign-analysis/SKILL.md) | Read an attacker's or competitor's campaign as a whole with the threat methods and defeat mechanisms of doctrine, for CTI, threat modeling, or red team planning |
-| [mission-command](skills/mission-command/SKILL.md) | Write intent, issue mission orders, set the level of control, tie information requirements to decisions, and plan command when systems are degraded |
+| [mission-command](skills/mission-command/SKILL.md) | Write intent, issue mission orders, set the level of control, tie information requirements to decisions, protect your own command and control, and plan command when systems are degraded |
+| [planning-and-decision](skills/planning-and-decision/SKILL.md) | Plan in detail after design: facts and assumptions, courses of action and wargaming, risk decisions, decision points and decision support, running estimates, rehearsals, decisions during execution, and the assessment plan |
 
 ## How the skills are written
 
@@ -41,9 +42,14 @@ Applications to cybersecurity and business are marked "Application (by analogy)"
 
 ### Scope
 
-The skills treat offensive concepts as tools for understanding an opponent and for authorized testing of your own environment. They do not describe exploitation techniques or actions against systems you do not own. Where active defense is discussed, the skills place hacking back outside what a private defender may do, in line with FM 3-12 and Japan's 2025 active cyber defense laws.
+The skills treat offensive concepts as tools for understanding an opponent and for authorized testing of your own environment. They do not describe exploitation techniques or actions against systems you do not own. Where active defense is discussed, the skills follow FM 3-12 in reserving response actions outside one's own networks to national cyber forces acting when directed, and note that it is law, not doctrine, that places hacking back outside what a private defender may do (in Japan, the 2025 active cyber defense laws give these powers to the police and the Self-Defense Forces).
 
 ## Verification
+
+Every publication listed in [docs/sources.json](docs/sources.json) was read in full, front matter to index, before the skills were revised, and every citation in the skills was then checked in context against the cited paragraph and its neighbours.
+
+Longer material sits in `references/` files inside each skill. The checks below cover those files as well as SKILL.md.
+
 
 `scripts/check.py` validates the skills and checks that the English and Japanese versions of each skill cite exactly the same set of sources. It runs on every pull request.
 
@@ -76,6 +82,7 @@ cp -r skills-ja/* ~/.claude/skills/             # Japanese, all projects
 
 ```
 skills/<skill-name>/SKILL.md      the skills, in English
+skills/<skill-name>/references/   longer material each skill points to
 skills-ja/<skill-name>/SKILL.md   the same skills, in Japanese
 docs/sources.json                 the sources, their versions, and how they are cited
 docs/coverage.md                  source-to-skill table (generated)

@@ -4,17 +4,17 @@
 
 | 出典 | 引用数 | 参照しているスキル |
 |---|---:|---|
-| ADP 2-0 | 4 | adversary-campaign-analysis |
-| ADP 3-0 | 44 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo |
-| ADP 3-13 | 2 | defense-in-depth, mission-command |
-| ADP 3-37 | 7 | defense-in-depth |
-| ADP 3-90 | 19 | defense-in-depth, initiative-and-tempo |
-| ADP 5-0 | 31 | adversary-campaign-analysis, campaign-design, initiative-and-tempo, operational-design-and-reframing |
-| ADP 6-0 | 38 | initiative-and-tempo, mission-command |
-| FM 3-0 | 8 | adversary-campaign-analysis |
-| FM 3-12 | 13 | adversary-campaign-analysis, defense-in-depth |
-| FM 5-0 | 12 | operational-design-and-reframing |
+| ADP 2-0 | 33 | adversary-campaign-analysis |
+| ADP 3-0 | 60 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo |
+| ADP 3-13 | 19 | adversary-campaign-analysis, defense-in-depth, initiative-and-tempo, mission-command |
+| ADP 3-37 | 40 | defense-in-depth, planning-and-decision |
+| ADP 3-90 | 41 | campaign-design, defense-in-depth, initiative-and-tempo |
+| ADP 5-0 | 66 | adversary-campaign-analysis, campaign-design, initiative-and-tempo, operational-design-and-reframing, planning-and-decision |
+| ADP 6-0 | 83 | initiative-and-tempo, mission-command |
+| FM 3-0 | 60 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo, mission-command |
+| FM 3-12 | 60 | adversary-campaign-analysis, defense-in-depth |
+| FM 5-0 | 121 | operational-design-and-reframing, planning-and-decision |
 | Handbook of Military Sciences | 8 | adversary-campaign-analysis, campaign-design, operational-design-and-reframing |
-| JP 5-0 | 14 | adversary-campaign-analysis, campaign-design, initiative-and-tempo, operational-design-and-reframing |
+| JP 5-0 | 65 | adversary-campaign-analysis, campaign-design, initiative-and-tempo, mission-command, operational-design-and-reframing, planning-and-decision |
 | 五輪書 | 14 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo, mission-command, operational-design-and-reframing |
-| 孫子（Giles 訳） | 18 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo, mission-command |
+| 孫子（Giles 訳） | 19 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo, mission-command, planning-and-decision |
