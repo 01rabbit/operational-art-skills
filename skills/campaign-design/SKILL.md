@@ -43,7 +43,7 @@ JP 5-0 separates campaign plans from contingency plans. Combatant command campai
 
 Contingency plans are branch plans to the campaign plan, and the campaign should deal before execution with the issues in them that can be dealt with in advance (JP 5-0, V-14). Working backward from the contingencies, a command identifies the precursor actions, activities, and authorities to put in place outside crisis conditions (JP 5-0, V-6). Campaign activities can also validate or invalidate the assumptions used in contingency planning (JP 5-0, V-3).
 
-Application (by analogy): Treat the security program as the standing campaign and the incident response plans (ransomware, business email compromise, a compromised cloud tenant) as its branches. Section 2 applies to each branch and to each bounded phase; the program itself moves from guidepost to guidepost. For each branch, ask what must already exist on the day it is triggered: a retainer contract, legal authority to isolate systems, an offline copy of the plan. Use exercises and everyday operations to test the assumptions those plans rest on. In business, the annual plan is the campaign, and the plans for a product recall or a major outage are its branches.
+Application (by analogy): Treat the security program as the standing campaign and the incident response plans (ransomware, business email compromise, a compromised cloud tenant) as its branches. Section 2 applies to each branch and to each bounded phase; the program itself moves from guidepost to guidepost. For each branch, ask what must already exist on the day it is triggered: a retainer contract, legal authority to isolate systems, an offline copy of the plan. Use exercises and everyday operations to test the assumptions those plans rest on. In business, the annual plan is the campaign, and the plans for a product recall or a major outage are its branches. To turn an advisory for a recurring vulnerability class into such a branch, see references/vulnerability-class-response.md.
 
 ## 4. Use the elements of operational art as a checklist of questions
 
@@ -141,9 +141,9 @@ Mark each doctrinal statement with its source, and mark each application to secu
 
 ## Source
 
-- Headquarters, Department of the Army. ADP 3-0 *Operations* (21 March 2025); FM 3-0 *Operations* (21 March 2025); ADP 3-90 *Offense and Defense* (31 July 2019); ADP 5-0 *The Operations Process* (31 July 2019). Approved for public release; distribution is unlimited.
+- Headquarters, Department of the Army. ADP 2-0 *Intelligence* (1 October 2026); ADP 3-0 *Operations* (21 March 2025); ADP 3-37 *Protection* (6 April 2026); FM 3-0 *Operations* (21 March 2025); ADP 3-90 *Offense and Defense* (31 July 2019); ADP 5-0 *The Operations Process* (31 July 2019); FM 3-12 *Cyberspace and Electromagnetic Warfare Operations* (17 September 2025); FM 5-0 *Planning and Orders Production* (4 November 2024, including Change 1 of 8 August 2025). ADP 2-0, ADP 3-37, FM 3-12, and FM 5-0 are cited in references/vulnerability-class-response.md. Approved for public release; distribution is unlimited.
 - Joint Chiefs of Staff. JP 5-0 *Joint Planning* (1 December 2020). Cited by page.
-- Sookermany, A. M. (ed.) *Handbook of Military Sciences*. Springer, 2026. https://doi.org/10.1007/978-3-030-27279-1 (CC BY 4.0). Chapters 3 and 10.
+- Sookermany, A. M. (ed.) *Handbook of Military Sciences*. Springer, 2026. https://doi.org/10.1007/978-3-030-27279-1 (CC BY 4.0). Chapters 3, 6, and 10.
 - Sun Tzu, *The Art of War*, translated by Lionel Giles (1910). Public domain.
 - 宮本武蔵『五輪書』. Public domain. Checked against 国民思想叢書 必要篇 (1931), National Diet Library Digital Collections.
 - The applications to cybersecurity and business are this repository's own analogies, not statements of the sources.
