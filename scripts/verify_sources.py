@@ -8,6 +8,10 @@ The source texts are not part of this repository. Put plain-text copies in one f
   SunTzu_Giles.txt              Giles translation, verses numbered "18. ..." under "CHAPTER <name>" lines
   Gorinsho.txt                  the text of Go Rin no Sho
   ch01.txt ... ch50.txt         Handbook chapters (optional)
+  IJA_SentoKoyoSoan.txt, IJA_SentoKoyo.txt, IJA_SakusenYomurei.txt
+                                Imperial Army manuals, NDL Digital Collections OCR text (PIDs 917148, 1457979, 1438366)
+  Higuchi2023a.txt, Higuchi2023b.txt
+                                Higuchi's two articles on 指揮の要訣, pdftotext -layout
 
 It reports doctrine paragraphs that do not exist, Sun Tzu verses that do not exist, Go Rin no Sho sections whose
 name cannot be found, and English quotations (text in double quotes) that appear in no source.
@@ -19,12 +23,35 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import SKILLS_DIR, find_citations, skill_bodies  # noqa: E402
+from check import SKILLS_DIR, SKILLS_JA_DIR, find_citations, kanji_number, skill_bodies  # noqa: E402
 
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
          "XI": 11, "XII": 12, "XIII": 13}
 QUOTE = re.compile(r"\"([^\"]{12,})\"|“([^”]{12,})”")
 MIN_QUOTE_WORDS = 3
+IJA_FILES = {"戦闘綱要草案": "IJA_SentoKoyoSoan", "戦闘綱要": "IJA_SentoKoyo", "作戦要務令": "IJA_SakusenYomurei"}
+JA_QUOTE = re.compile(r"「([^「」]{8,})」")
+OLD_FORMS = str.maketrans("實圖與獨斷餘屬對發應戰狀變隨鬪闘擊處歸當爲擧據數體從圓將兵團會關單總舊轉齊廣", "実図与独断余属対発応戦状変随闘闘撃処帰当為挙拠数体従円将兵団会関単総旧転斉広")
+KANJI_NUMERALS = "〇一二三四五六七八九"
+
+
+def kanji(number):
+    """Write 1-999 as a kanji numeral the way the manuals number their articles."""
+    hundreds, rest = divmod(number, 100)
+    tens, ones = divmod(rest, 10)
+    out = ""
+    if hundreds:
+        out += ("" if hundreds == 1 else KANJI_NUMERALS[hundreds]) + "百"
+    if tens:
+        out += ("" if tens == 1 else KANJI_NUMERALS[tens]) + "十"
+    if ones:
+        out += KANJI_NUMERALS[ones]
+    return out
+
+
+def normalize_ja(text):
+    """Compare Japanese text without spaces, line breaks, or the difference between old and new kanji forms."""
+    return re.sub(r"[\s〓・、。]", "", text.translate(OLD_FORMS)).replace("ヽ", "")
 
 
 def normalize(text):
@@ -76,6 +103,18 @@ def check_key(key, texts, verses):
         stem = stem.replace("の卷", "").replace("之巻", "")
         gorin = texts.get("Gorinsho", "")
         return None if stem and stem in gorin else "項目名が原文に見つかりません"
+    if key.startswith("IJA"):
+        title, article = key.split()[1].split(":")
+        text = texts.get(IJA_FILES[title])
+        if text is None:
+            return "原文ファイルがありません"
+        koryo = article.startswith("綱領")
+        marker = "第" + kanji(int(article.replace("綱領", "")))
+        if koryo and "綱領" not in text:
+            return "綱領が見つかりません"
+        return None if marker in re.sub(r"\s", "", text) else "条が見つかりません"
+    if key.startswith("Higuchi"):
+        return None if texts.get("Higuchi" + key.split()[1]) else "原文ファイルがありません"
     publication, paragraph = key.split(", ")
     text = texts.get(publication.replace(" ", ""))
     if text is None:
@@ -99,8 +138,28 @@ def main():
     for skill_dir in sorted(path for path in SKILLS_DIR.iterdir() if path.is_dir()):
         for file_name, body in skill_bodies(skill_dir):
             problems += check_body(f"{skill_dir.name}/{file_name}", body, texts, verses, corpus)
+    japanese = normalize_ja("\n".join(text for name, text in texts.items() if name.startswith(("IJA_", "Higuchi"))))
+    for skill_dir in sorted(path for path in SKILLS_JA_DIR.iterdir() if path.is_dir()):
+        for file_name, body in skill_bodies(skill_dir):
+            problems += check_japanese_quotes(f"{skill_dir.name}/{file_name}（日本語版）", body, japanese)
     print("OK  すべての引用を原文で確認しました" if not problems else f"{problems} 件の問題があります")
     return 1 if problems else 0
+
+
+def check_japanese_quotes(label, body, japanese):
+    """Check 「」 quotations whose next citation on the line is an Imperial Army manual or Higuchi's articles."""
+    problems = 0
+    for line in body.splitlines():
+        for match in JA_QUOTE.finditer(line):
+            rest = line[match.end():]
+            citation = re.search(r"[（(]([^()（）]*)[)）]", rest)
+            if not citation or not re.match(r"(戦闘綱要|作戦要務令|樋口)", citation.group(1)):
+                continue
+            parts = [normalize_ja(part) for part in re.split(r"…+|\.\.\.", match.group(1))]
+            if not all(part in japanese for part in parts if part):
+                problems += 1
+                print(f"NG  {label}: 引用が原文に見つかりません: 「{match.group(1)}」")
+    return problems
 
 
 def check_body(label, body, texts, verses, corpus):

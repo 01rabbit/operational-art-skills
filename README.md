@@ -4,13 +4,14 @@ English | [日本語](README.ja.md)
 
 A set of Claude skills that applies operational art to cybersecurity and business: how to turn a goal into a sequence of operations, how to frame a problem before planning it, how to take and keep the initiative, how to build a defense, how to read an opponent's campaign, how to delegate, and how to plan and decide in detail.
 
-The skills draw on four kinds of sources and keep them apart:
+The skills draw on these sources and keep them apart:
 
 - Current US Army doctrine, read in December 2026: ADP 3-0 *Operations* (2025), ADP 5-0 *The Operations Process*, ADP 6-0 *Command and Control* (July 2026), ADP 3-90 *Offense and Defense*, ADP 3-37 *Protection* (2026), ADP 2-0 *Intelligence* (2026), ADP 3-13 *Information*, FM 3-0 *Operations* (2025), FM 5-0 *Planning and Orders Production* (2024, incl. Change 1 of 2025), and FM 3-12 *Cyberspace and Electromagnetic Warfare Operations* (2025)
 - Joint doctrine: JP 5-0 *Joint Planning* (December 2020), for operational design, center-of-gravity analysis, and red teams
 - The *Handbook of Military Sciences* (Springer, 2026, CC BY 4.0), for the academic critique of operational art and of military cyber operations
 - Sun Tzu, *The Art of War*, in Lionel Giles's 1910 translation
 - Miyamoto Musashi, *Go Rin no Sho*, checked against a 1931 printed edition in the National Diet Library Digital Collections
+- The 指揮の要訣 (essentials of command) of the Imperial Japanese Army manuals of 1926, 1929, and 1938, and two 2023 articles by Higuchi Shunsaku on its history and on Boyd, for using mission command in Japanese organizations
 
 It is a companion to [military-sciences-skills](https://github.com/01rabbit/military-sciences-skills), which covers the whole Handbook. That repository keeps a single source; this one combines doctrine, the classics, and the Handbook around operations.
 
@@ -37,6 +38,8 @@ Each skill separates what a source says from how it applies to security or busin
 | Handbook of Military Sciences | (Ch. 3) |
 | Sun Tzu | (Sunzi VI.28) = chapter VI, verse 28 in Giles's numbering |
 | Go Rin no Sho | (Go Rin no Sho, Fire: 枕をおさふる事) = scroll and section |
+| Imperial Army manuals | (Sento Koyo Soan, art. 6), (Sento Koyo Soan, Koryo art. 5) = manual and article |
+| Higuchi's articles | (Higuchi 2023a), (Higuchi 2023b) |
 
 Applications to cybersecurity and business are marked "Application (by analogy)" in English and 「当てはめ（類推）」 in Japanese. They are this repository's analogies, not claims of the sources. The classics are used as vocabulary next to doctrine, not as decorative sayings; the Handbook itself questions how far Sun Tzu's maxims help in the field (Ch. 3).
 

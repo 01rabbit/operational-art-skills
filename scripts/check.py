@@ -9,6 +9,9 @@ pair must cite the same set of sources in its body (the Source section is not co
   Joint doctrine       (JP 5-0, IV-25)  (JP 5-0, J-1)                    page number
   Sun Tzu (Giles)      (Sunzi VI.28)  (Sunzi IV.1–2)
   Go Rin no Sho        (Go Rin no Sho, Fire: 枕をおさふる事)  （五輪書・火之巻「枕をおさふる事」）
+  Imperial Army manual (Sento Koyo Soan, art. 6) (Sento Koyo Soan, Koryo art. 5)  （戦闘綱要草案 第六）（戦闘綱要草案 綱領第五）
+                       also Sento Koyo / 戦闘綱要 and Sakusen Yomurei / 作戦要務令; the number is the article
+  Higuchi's articles   (Higuchi 2023a)  （樋口 2023a）
 
 Usage:
   python3 scripts/check.py            # validate only; exits 1 on any problem or stale coverage
@@ -41,6 +44,23 @@ SUNZI = re.compile(r"Sunzi ([IVX]+)\.(\d+)")
 GORIN_SCROLLS = {"Earth": "地", "Water": "水", "Fire": "火", "Wind": "風", "Void": "空"}
 GORIN_EN = re.compile(r"Go Rin no Sho, (Earth|Water|Fire|Wind|Void): ([^)）;]+)")
 GORIN_JA = re.compile(r"五輪書・(地|水|火|風|空)之巻「([^」]+)」")
+IJA_TITLES = {"Sento Koyo Soan": "戦闘綱要草案", "Sento Koyo": "戦闘綱要", "Sakusen Yomurei": "作戦要務令"}
+IJA_EN = re.compile(r"(Sento Koyo Soan|Sento Koyo|Sakusen Yomurei), (Koryo )?art\. (\d+)")
+IJA_JA = re.compile(r"(戦闘綱要草案|戦闘綱要|作戦要務令)\s?(綱領)?第([一二三四五六七八九十百]+)")
+HIGUCHI = re.compile(r"(?:Higuchi|樋口) (2023[ab])")
+KANJI_DIGITS = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+
+
+def kanji_number(text):
+    """Read a kanji numeral up to 999, such as 六 or 二百六十六."""
+    total, digit = 0, 0
+    for char in text:
+        if char in KANJI_DIGITS:
+            digit = KANJI_DIGITS[char]
+        elif char in "十百":
+            total += (digit or 1) * (10 if char == "十" else 100)
+            digit = 0
+    return total + digit
 
 
 def parse_frontmatter(text):
@@ -84,6 +104,9 @@ def find_citations(text):
     keys |= {f"Sunzi {chapter}.{verse}" for chapter, verse in SUNZI.findall(text)}
     keys |= {f"Gorin {GORIN_SCROLLS[scroll]}:{section.strip()}" for scroll, section in GORIN_EN.findall(text)}
     keys |= {f"Gorin {scroll}:{section.strip()}" for scroll, section in GORIN_JA.findall(text)}
+    keys |= {f"IJA {IJA_TITLES[title]}:{'綱領' if koryo else ''}{int(number)}" for title, koryo, number in IJA_EN.findall(text)}
+    keys |= {f"IJA {title}:{koryo}{kanji_number(number)}" for title, koryo, number in IJA_JA.findall(text)}
+    keys |= {f"Higuchi {year}" for year in HIGUCHI.findall(text)}
     return keys
 
 
@@ -163,6 +186,10 @@ def source_group(key):
         return "孫子（Giles 訳）"
     if key.startswith("Gorin"):
         return "五輪書"
+    if key.startswith("IJA"):
+        return "旧陸軍の典令範（" + key.split()[1].split(":")[0] + "）"
+    if key.startswith("Higuchi"):
+        return "樋口俊作の論考（教育訓練研究本部）"
     return key.split(",")[0]
 
 

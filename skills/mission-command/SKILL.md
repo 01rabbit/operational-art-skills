@@ -1,6 +1,6 @@
 ---
 name: mission-command
-description: Use when deciding how much to delegate and how to give direction, such as writing intent for an incident response, designing SOC or CSIRT escalation and approval rules, setting critical information requirements for leadership, protecting your own command channels from an attacker, planning command when communications are degraded, or decentralizing a business unit, using the mission command doctrine of ADP 6-0, Sun Tzu, and Go Rin no Sho.
+description: Use when deciding how much to delegate and how to give direction, such as writing intent for an incident response, designing SOC or CSIRT escalation and approval rules, setting critical information requirements for leadership, protecting your own command channels from an attacker, planning command when communications are degraded, or decentralizing a business unit or a Japanese organization used to approval chains, using the mission command doctrine of ADP 6-0, the 指揮の要訣 of the Imperial Japanese Army manuals, Sun Tzu, and Go Rin no Sho.
 ---
 
 # Mission command
@@ -22,6 +22,7 @@ This skill applies mission command to security operations and to businesses. Doc
 - Running a long incident: handovers, rest, and team structure
 - Working with vendors, MSSPs, partner companies, and other departments, and keeping stakeholders informed
 - Moving decisions closer to the people who see the situation, in a SOC or in a business
+- Introducing delegation in a Japanese organization whose habits come from approval chains
 
 The security-team-leadership skill in military-sciences-skills covers leadership research and team dynamics, and scarce-capability-operations covers centralizing scarce capability. This skill focuses on the mechanics of direction and delegation.
 
@@ -116,6 +117,16 @@ ADP 3-13 makes information protection every member's task, including discipline 
 
 Application (by analogy): Assign roles in an incident by what each person does well, not by title: the calm communicator to the executive bridge, the meticulous one to evidence, the fast one to containment. Make the information discipline rules part of everyone's job at all times, including what not to post on personal accounts.
 
+## 13. In Japanese organizations, know which tradition you are starting from
+
+The Imperial Japanese Army had its own statement of command, the 指揮の要訣 (essentials of command). Its 1926 draft field manual required firm control of subordinate units, timely and appropriate orders under a clear intent, and wide latitude for independent action by immediate subordinate commanders; only in this way, it said, could the force act on the commander's intent, respond to ever-changing situations, and not miss its chances (Sento Koyo Soan, art. 6). The same manual called obscurity and unforeseeable change the normal state of the battlefield, so that seizing the moment depended on the independent judgement of the troops, guided by the superior's intent (Sento Koyo Soan, Koryo art. 5). The 1929 manual kept the first half of the statement but dropped the clause that gave its reason (Sento Koyo, art. 3), and the 1938 manual repeated the 1929 text (Sakusen Yomurei, art. 5).
+
+The 1968 GSDF field manual brought the statement back, replacing "independent action" with "room for discretion", asking for control kept to the necessary minimum, and adding a second item on firm control through good leadership, accurate awareness of the current situation, and supervision of execution; its companion commentary said this did not mean leaving matters to subordinates (Higuchi 2023a). Higuchi reads the 1968 version as resting on the premise that the course of battle can be predicted, and so closer to essentials of management than to delegation (Higuchi 2023a). Comparing it with Boyd's command theory, he argues that centralized and decentralized command need differently trained units, that an organization cannot switch between them when communications fail, and that it should set its way of command by the event that matters most to it (Higuchi 2023b). These are the views of one officer, published by the GSDF Training Evaluation Research and Development Command as personal views (Higuchi 2023a).
+
+Set this beside ADP 6-0: the 1926 reasoning, uncertainty as the normal state and initiative to seize fleeting opportunities, is close to mission command's (ADP 6-0, 1-37, 1-81). Higuchi's point that units cannot switch to decentralized command only when communications fail sits uneasily with treating mission command as the answer to degraded environments (ADP 6-0, 4-95); both agree that the capacity has to be built before it is needed (ADP 6-0, 1-53–1-56).
+
+Application (by analogy): Before introducing delegation in a Japanese company or SOC, ask which premise the organization actually holds: that incidents and markets can be predicted and managed by plan, or that they cannot. An organization trained on approval chains that is told to "use discretion" tends to produce centralized command with looser control, not mission command. Design command for the event that matters most (a major incident or a market shock), not for routine administration, and rehearse it before it is needed. See references/japanese-command-tradition.md.
+
 ## Output
 
 When you use this skill, return:
@@ -129,6 +140,7 @@ When you use this skill, return:
 7. A map of your own C2 nodes, their single points of failure, and a PACE plan that does not depend on a single system
 8. A continuity plan for long incidents (deputy, handovers, span of control)
 9. The relationship with each partner or vendor, and a stakeholder communication plan
+10. For a Japanese organization, which premise about predictability it holds and what that means for delegation
 
 Mark doctrinal and classical statements with their source, and mark each application as "Application (by analogy)".
 
@@ -144,6 +156,8 @@ Mark doctrinal and classical statements with their source, and mark each applica
 
 - Headquarters, Department of the Army. ADP 6-0 *Command and Control* (7 July 2026); ADP 3-13 *Information* (27 November 2023); FM 3-0 *Operations* (21 March 2025). Approved for public release; distribution is unlimited.
 - Joint Chiefs of Staff. JP 5-0 *Joint Planning* (1 December 2020). Cited by page. Approved for public release; distribution is unlimited.
+- 陸軍省『戦闘綱要草案』(1926), 『戦闘綱要』(1929), 『作戦要務令 綱領、総則及第一部』(1938). Public domain. National Diet Library Digital Collections, PIDs 917148, 1457979, 1438366 (internet-public); cited by article.
+- 樋口俊作「『指揮の要訣』に見る陸上自衛隊の指揮の出発点 －『指揮の要訣』100年を迎えて－」(Higuchi 2023a, posted 12 September 2023) and 「同 その2 －ジョン・ボイドの指揮理論－」(Higuchi 2023b, posted 28 September 2023), 陸上自衛隊教育訓練研究本部「記事等」. The author's personal views. The 1968 野外令第1部 (NDL PID 2527259, p. 13; available through the NDL transmission service) is cited as quoted there.
 - Sun Tzu, *The Art of War*, translated by Lionel Giles (1910). Public domain.
 - 宮本武蔵『五輪書』. Public domain. Checked against 国民思想叢書 必要篇 (1931), National Diet Library Digital Collections.
 - The applications to cybersecurity and business are this repository's own analogies, not statements of the sources.

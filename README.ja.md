@@ -4,13 +4,14 @@
 
 作戦術をサイバーセキュリティと事業に当てはめる Claude のスキル集です。目標を作戦の連なりに落とし込む、計画の前に問題を枠組みにする、主導権を取り保つ、防御を組み立てる、相手のキャンペーンを読む、任せる、細部まで計画して判断する、の七つを扱います。
 
-スキルは4種類の出典に基づき、それぞれを区別して書いています。
+スキルは次の出典に基づき、それぞれを区別して書いています。
 
 - 米陸軍の現行ドクトリン（2026年12月時点で確認）: ADP 3-0 *Operations*（2025年）、ADP 5-0 *The Operations Process*、ADP 6-0 *Command and Control*（2026年7月）、ADP 3-90 *Offense and Defense*、ADP 3-37 *Protection*（2026年）、ADP 2-0 *Intelligence*（2026年）、ADP 3-13 *Information*、FM 3-0 *Operations*（2025年）、FM 5-0 *Planning and Orders Production*（2024年、2025年の Change 1 を含む）、FM 3-12 *Cyberspace and Electromagnetic Warfare Operations*（2025年）
 - 統合ドクトリン: JP 5-0 *Joint Planning*（2020年12月）。作戦デザイン、重心分析、レッドチームに使っています
 - *Handbook of Military Sciences*（Springer、2026年、CC BY 4.0）。作戦術と軍のサイバー作戦に対する学術的な批判として使っています
 - 孫子『兵法』Lionel Giles 英訳（1910年）
 - 宮本武蔵『五輪書』。国立国会図書館デジタルコレクションの1931年の刊本で照合しました
+- 旧陸軍の『戦闘綱要草案』（1926年）、『戦闘綱要』（1929年）、『作戦要務令』（1938年）の「指揮の要訣」と、その変遷とボイドとの比較を論じた樋口俊作の論考2本（2023年）。日本の組織でミッション・コマンドを使うときのために使っています
 
 Handbook 全体を扱う [military-sciences-skills](https://github.com/01rabbit/military-sciences-skills) の姉妹リポジトリです。あちらは出典を Handbook 一つに絞り、こちらは作戦を軸にドクトリン、古典、Handbook を組み合わせています。
 
@@ -37,6 +38,8 @@ Handbook 全体を扱う [military-sciences-skills](https://github.com/01rabbit/
 | Handbook of Military Sciences | （第3章） |
 | 孫子 | （Sunzi VI.28）＝Giles 訳の第VI篇第28節 |
 | 五輪書 | （五輪書・火之巻「枕をおさふる事」）＝巻と項目 |
+| 旧陸軍の典令範 | （戦闘綱要草案 第六）（戦闘綱要草案 綱領第五）＝典範名と条 |
+| 樋口の論考 | （樋口 2023a）（樋口 2023b） |
 
 サイバーセキュリティと事業への当てはめには、英語版では "Application (by analogy)"、日本語版では「当てはめ（類推）」と明記しています。これはこのリポジトリによる類推で、出典の主張ではありません。古典はドクトリンと並べる語彙として使い、格言として飾ることはしていません。Handbook 自身も、孫子の格言が戦場でどこまで役に立つかを疑問視しています（第3章）。
 

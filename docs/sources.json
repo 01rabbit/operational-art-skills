@@ -80,5 +80,45 @@
       "date": "2020-12-01"
     }
   },
-  "joint_doctrine_note": "Joint Chiefs of Staff. A work of the U.S. Government (17 U.S.C. 105). The copy used was obtained from a public U.S. Marine Corps website (safety.marines.mil); in December 2026 jcs.mil distributes joint publications only through JEL+ (CAC required). Cited by page, as (JP 5-0, IV-25)."
+  "joint_doctrine_note": "Joint Chiefs of Staff. A work of the U.S. Government (17 U.S.C. 105). The copy used was obtained from a public U.S. Marine Corps website (safety.marines.mil); in December 2026 jcs.mil distributes joint publications only through JEL+ (CAC required). Cited by page, as (JP 5-0, IV-25).",
+  "japanese_command": {
+    "manuals": {
+      "戦闘綱要草案": {
+        "year": 1926,
+        "ndl_pid": "917148",
+        "access": "internet",
+        "cited": "article (第六) and 綱領 (綱領第五)"
+      },
+      "戦闘綱要": {
+        "year": 1929,
+        "ndl_pid": "1457979",
+        "access": "internet"
+      },
+      "作戦要務令 綱領、総則及第一部": {
+        "year": 1938,
+        "ndl_pid": "1438366",
+        "access": "internet"
+      },
+      "野外令第1部": {
+        "year": 1968,
+        "ndl_pid": "2527259",
+        "page": 13,
+        "access": "NDL transmission service (ooc)",
+        "note": "cited as quoted in Higuchi 2023a; original page not yet checked"
+      }
+    },
+    "articles": {
+      "Higuchi 2023a": {
+        "title": "「指揮の要訣」に見る陸上自衛隊の指揮の出発点 －「指揮の要訣」100年を迎えて－",
+        "posted": "2023-09-12",
+        "url": "https://www.mod.go.jp/gsdf/tercom/img/file2373.pdf"
+      },
+      "Higuchi 2023b": {
+        "title": "「指揮の要訣」に見る陸上自衛隊の指揮の出発点 その2 －ジョン・ボイドの指揮理論－",
+        "posted": "2023-09-28",
+        "url": "https://www.mod.go.jp/gsdf/tercom/img/file2372.pdf"
+      }
+    },
+    "publisher": "陸上自衛隊教育訓練研究本部「記事等」 (personal views of the author)"
+  }
 }
