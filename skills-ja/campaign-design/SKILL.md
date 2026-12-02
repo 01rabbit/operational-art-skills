@@ -43,7 +43,7 @@ JP 5-0 は戦役計画と緊急事態対処計画を分けて扱う。統合軍�
 
 緊急事態対処計画は戦役計画の枝計画であり、そこに含まれる問題のうち実行前に手を打てるものは戦役の中で扱う（JP 5-0, V-14）。緊急事態から逆算して、危機の外で済ませておくべき先行行動、活動、権限を洗い出す（JP 5-0, V-6）。戦役の活動は、緊急事態対処計画で使った前提を確かめたり覆したりする場にもなる（JP 5-0, V-3）。
 
-当てはめ（類推）: セキュリティ施策を常設のキャンペーンとし、インシデント対応計画（ランサムウェア、ビジネスメール詐欺、クラウドテナントの乗っ取りなど）をその枝として扱う。2節は各枝と、区切りのある各段階に当てはまる。施策全体は道しるべから道しるべへ進む。枝ごとに、発動したその日にすでに揃っていなければならないものを問う。リテイナー契約、システムを切り離す法的な権限、計画のオフラインの写しなどである。演習や日々の運用を使って、それらの計画が依って立つ前提を確かめる。事業では、年度計画がキャンペーンで、製品回収や大規模障害の計画がその枝にあたる。
+当てはめ（類推）: セキュリティ施策を常設のキャンペーンとし、インシデント対応計画（ランサムウェア、ビジネスメール詐欺、クラウドテナントの乗っ取りなど）をその枝として扱う。2節は各枝と、区切りのある各段階に当てはまる。施策全体は道しるべから道しるべへ進む。枝ごとに、発動したその日にすでに揃っていなければならないものを問う。リテイナー契約、システムを切り離す法的な権限、計画のオフラインの写しなどである。演習や日々の運用を使って、それらの計画が依って立つ前提を確かめる。事業では、年度計画がキャンペーンで、製品回収や大規模障害の計画がその枝にあたる。繰り返し現れる脆弱性のクラスについての注意喚起を、こうした枝に組み替える方法は references/vulnerability-class-response.md を参照。
 
 ## 4. 作戦術の要素を問いの一覧として使う
 
@@ -141,9 +141,9 @@ FM 3-0 によれば、危機の結末はおおむね二つである。抑止が�
 
 ## 出典
 
-- Headquarters, Department of the Army. ADP 3-0 *Operations*（2025年3月21日）、FM 3-0 *Operations*（2025年3月21日）、ADP 3-90 *Offense and Defense*（2019年7月31日）、ADP 5-0 *The Operations Process*（2019年7月31日）。Approved for public release; distribution is unlimited.
+- Headquarters, Department of the Army. ADP 2-0 *Intelligence*（2026年10月1日）、ADP 3-0 *Operations*（2025年3月21日）、ADP 3-37 *Protection*（2026年4月6日）、FM 3-0 *Operations*（2025年3月21日）、ADP 3-90 *Offense and Defense*（2019年7月31日）、ADP 5-0 *The Operations Process*（2019年7月31日）、FM 3-12 *Cyberspace and Electromagnetic Warfare Operations*（2025年9月17日）、FM 5-0 *Planning and Orders Production*（2024年11月4日、Change 1（2025年8月8日）を含む）。ADP 2-0、ADP 3-37、FM 3-12、FM 5-0 は references/vulnerability-class-response.md で引用している。Approved for public release; distribution is unlimited.
 - Joint Chiefs of Staff. JP 5-0 *Joint Planning*（2020年12月1日）。ページ番号で引用。
-- Sookermany, A. M.（編）*Handbook of Military Sciences*. Springer, 2026. https://doi.org/10.1007/978-3-030-27279-1（CC BY 4.0）。第3章、第10章。
+- Sookermany, A. M.（編）*Handbook of Military Sciences*. Springer, 2026. https://doi.org/10.1007/978-3-030-27279-1（CC BY 4.0）。第3章、第6章、第10章。
 - 孫子『兵法』Lionel Giles 英訳（1910年）。パブリックドメイン。
 - 宮本武蔵『五輪書』。パブリックドメイン。国立国会図書館デジタルコレクション『国民思想叢書 必要篇』（1931年）で照合。
 - サイバーセキュリティと事業への当てはめは、このリポジトリによる類推であり、出典の記述ではない。
