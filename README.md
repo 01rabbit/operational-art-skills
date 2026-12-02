@@ -1,5 +1,7 @@
 # operational-art-skills
 
+![Turn a goal into a campaign of operations: 7 skills for cybersecurity and business](docs/banner.png)
+
 English | [日本語](README.ja.md)
 
 A set of Claude skills that applies operational art to cybersecurity and business: how to turn a goal into a sequence of operations, how to frame a problem before planning it, how to take and keep the initiative, how to build a defense, how to read an opponent's campaign, how to delegate, and how to plan and decide in detail.
