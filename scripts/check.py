@@ -40,7 +40,7 @@ PUBLICATION = re.compile(r"^(ADP|FM|ATP|JP) (\d+(?:-\d+)*(?:\.\d+)?)$")
 PARAGRAPH = re.compile(
     r"^((?:\d+|[IVX]+|[A-Z])-\d+)(?:\s*[–-]\s*(?:\d+|[IVX]+|[A-Z])-\d+)?(?: note)?$|^(?:Table|表) ?(\d+-\d+)$"
 )
-SUNZI = re.compile(r"Sunzi ([IVX]+)\.(\d+)")
+SUNZI = re.compile(r"Sunzi ([IVX]+)\.(\d+)(?:\s*[–-]\s*(\d+))?")
 GORIN_SCROLLS = {"Earth": "地", "Water": "水", "Fire": "火", "Wind": "風", "Void": "空"}
 GORIN_EN = re.compile(r"Go Rin no Sho, (Earth|Water|Fire|Wind|Void): ([^)）;]+)")
 GORIN_JA = re.compile(r"五輪書・(地|水|火|風|空)之巻「([^」]+)」")
@@ -101,7 +101,9 @@ def find_citations(text):
             for number in range(int(first), int(last or first) + 1):
                 keys.add(f"Handbook Ch. {number}")
     keys |= doctrine_citations(text)
-    keys |= {f"Sunzi {chapter}.{verse}" for chapter, verse in SUNZI.findall(text)}
+    for chapter, first, last in SUNZI.findall(text):
+        for verse in range(int(first), int(last or first) + 1):
+            keys.add(f"Sunzi {chapter}.{verse}")
     keys |= {f"Gorin {GORIN_SCROLLS[scroll]}:{section.strip()}" for scroll, section in GORIN_EN.findall(text)}
     keys |= {f"Gorin {scroll}:{section.strip()}" for scroll, section in GORIN_JA.findall(text)}
     keys |= {f"IJA {IJA_TITLES[title]}:{'綱領' if koryo else ''}{int(number)}" for title, koryo, number in IJA_EN.findall(text)}
@@ -169,6 +171,8 @@ def compare_languages(en_dirs, ja_dirs):
     for name in sorted(ja_names - en_names):
         problems.append(f"{name}: skills/ に英語版がありません")
     for name in sorted(en_names & ja_names):
+        if not all((root / name / "SKILL.md").is_file() for root in (SKILLS_DIR, SKILLS_JA_DIR)):
+            continue
         en_cited = body_citations(SKILLS_DIR / name)
         ja_cited = body_citations(SKILLS_JA_DIR / name)
         if en_cited != ja_cited:
@@ -224,11 +228,12 @@ def main():
     problems = [problem for skill_dir in skill_dirs + ja_dirs for problem in validate_skill(skill_dir)]
     problems += compare_languages(skill_dirs, ja_dirs)
 
-    coverage = render_coverage(skill_dirs)
-    if write:
-        COVERAGE_FILE.write_text(coverage, encoding="utf-8")
-    elif not COVERAGE_FILE.exists() or COVERAGE_FILE.read_text(encoding="utf-8") != coverage:
-        problems.append("docs/coverage.md が古くなっています。scripts/check.py --write を実行してください")
+    if not problems:
+        coverage = render_coverage(skill_dirs)
+        if write:
+            COVERAGE_FILE.write_text(coverage, encoding="utf-8")
+        elif not COVERAGE_FILE.exists() or COVERAGE_FILE.read_text(encoding="utf-8") != coverage:
+            problems.append("docs/coverage.md が古くなっています。scripts/check.py --write を実行してください")
 
     for problem in problems:
         print(f"NG  {problem}")

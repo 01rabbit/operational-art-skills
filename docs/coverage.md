@@ -17,7 +17,7 @@
 | Handbook of Military Sciences | 8 | adversary-campaign-analysis, campaign-design, operational-design-and-reframing |
 | JP 5-0 | 65 | adversary-campaign-analysis, campaign-design, initiative-and-tempo, mission-command, operational-design-and-reframing, planning-and-decision |
 | 五輪書 | 14 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo, mission-command, operational-design-and-reframing |
-| 孫子（Giles 訳） | 19 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo, mission-command, planning-and-decision |
+| 孫子（Giles 訳） | 38 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo, mission-command, planning-and-decision |
 | 旧陸軍の典令範（作戦要務令） | 2 | mission-command |
 | 旧陸軍の典令範（戦闘綱要草案） | 2 | mission-command |
 | 旧陸軍の典令範（戦闘綱要） | 2 | mission-command |
