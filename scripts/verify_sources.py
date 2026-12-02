@@ -33,6 +33,8 @@ IJA_FILES = {"戦闘綱要草案": "IJA_SentoKoyoSoan", "戦闘綱要": "IJA_Sen
 JA_QUOTE = re.compile(r"「([^「」]{8,})」")
 OLD_FORMS = str.maketrans("實圖與獨斷餘屬對發應戰狀變隨鬪闘擊處歸當爲擧據數體從圓將兵團會關單總舊轉齊廣", "実図与独断余属対発応戦状変随闘闘撃処帰当為挙拠数体従円将兵団会関単総旧転斉広")
 KANJI_NUMERALS = "〇一二三四五六七八九"
+IJA_SECTION = re.compile(r"(?m)^[ \t　]*(綱[ \t　]*領|本[ \t　]*則|[総總][ \t　]*則)(?=[ \t　]*第|[ \t　]*$)")
+IJA_ARTICLE = re.compile(r"(?m)^[ \t　]*第[ \t　]*([一二三四五六七八九十百](?:[ \t　]*[一二三四五六七八九十百])*)")
 
 
 def kanji(number):
@@ -60,13 +62,29 @@ def normalize(text):
     return re.sub(r"\s+", " ", text).lower()
 
 
-def cites_checkable_source(rest_of_line):
-    """A quotation is checked only when the next citation on its line is doctrine, Sun Tzu, or the Handbook.
+def quotation_sources(rest_of_line, japanese=False):
+    """Return the source file stems named by the next parenthetical citation."""
+    citation = re.search(r"[（(]([^()（）]*)[)）]", rest_of_line)
+    if not citation:
+        return set()
+    sources = set()
+    for key in find_citations(citation.group()):
+        if japanese:
+            if key.startswith("IJA "):
+                sources.add(IJA_FILES[key.split()[1].split(":")[0]])
+            elif key.startswith("Higuchi "):
+                sources.add(key.replace(" ", ""))
+        elif key.startswith("Handbook Ch. "):
+            sources.add(f"ch{int(key.split()[-1]):02d}")
+        elif key.startswith("Sunzi "):
+            sources.add("SunTzu_Giles")
+        elif key.startswith(("ADP ", "FM ", "ATP ", "JP ")):
+            sources.add(key.split(",")[0].replace(" ", ""))
+    return sources
 
-    Quotations of Go Rin no Sho are translations, and other quoted text in the skills is the authors' own example.
-    """
-    match = re.search(r"\(([^)]*)\)", rest_of_line)
-    return bool(match) and bool(re.match(r"(ADP|FM|ATP|JP) |Sunzi |Chs?\. ", match.group(1)))
+
+def quotation_matches(parts, sources, texts):
+    return any(all(part in texts[source] for part in parts if part) for source in sources if source in texts)
 
 
 def load_sources(source_dir):
@@ -109,10 +127,16 @@ def check_key(key, texts, verses):
         if text is None:
             return "原文ファイルがありません"
         koryo = article.startswith("綱領")
-        marker = "第" + kanji(int(article.replace("綱領", "")))
-        if koryo and "綱領" not in text:
+        marker = kanji(int(article.removeprefix("綱領")))
+        sections = IJA_SECTION.split(text)
+        headings = ["", *(re.sub(r"\s", "", heading) for heading in sections[1::2])]
+        if koryo and "綱領" not in headings:
             return "綱領が見つかりません"
-        return None if marker in re.sub(r"\s", "", text) else "条が見つかりません"
+        for heading, section in zip(headings, sections[::2]):
+            if (heading == "綱領") == koryo:
+                if any(re.sub(r"\s", "", number) == marker for number in IJA_ARTICLE.findall(section)):
+                    return None
+        return "条が見つかりません"
     if key.startswith("Higuchi"):
         return None if texts.get("Higuchi" + key.split()[1]) else "原文ファイルがありません"
     publication, paragraph = key.split(", ")
@@ -133,12 +157,12 @@ def main():
         return 2
     texts = load_sources(sys.argv[1])
     verses = sunzi_verses(texts.get("SunTzu_Giles", ""))
-    corpus = normalize("\n".join(texts.values()))
+    english = {name: normalize(text) for name, text in texts.items()}
     problems = 0
     for skill_dir in sorted(path for path in SKILLS_DIR.iterdir() if path.is_dir()):
         for file_name, body in skill_bodies(skill_dir):
-            problems += check_body(f"{skill_dir.name}/{file_name}", body, texts, verses, corpus)
-    japanese = normalize_ja("\n".join(text for name, text in texts.items() if name.startswith(("IJA_", "Higuchi"))))
+            problems += check_body(f"{skill_dir.name}/{file_name}", body, texts, verses, english)
+    japanese = {name: normalize_ja(text) for name, text in texts.items() if name.startswith(("IJA_", "Higuchi"))}
     for skill_dir in sorted(path for path in SKILLS_JA_DIR.iterdir() if path.is_dir()):
         for file_name, body in skill_bodies(skill_dir):
             problems += check_japanese_quotes(f"{skill_dir.name}/{file_name}（日本語版）", body, japanese)
@@ -151,18 +175,17 @@ def check_japanese_quotes(label, body, japanese):
     problems = 0
     for line in body.splitlines():
         for match in JA_QUOTE.finditer(line):
-            rest = line[match.end():]
-            citation = re.search(r"[（(]([^()（）]*)[)）]", rest)
-            if not citation or not re.match(r"(戦闘綱要|作戦要務令|樋口)", citation.group(1)):
+            sources = quotation_sources(line[match.end():], japanese=True)
+            if not sources:
                 continue
             parts = [normalize_ja(part) for part in re.split(r"…+|\.\.\.", match.group(1))]
-            if not all(part in japanese for part in parts if part):
+            if not quotation_matches(parts, sources, japanese):
                 problems += 1
                 print(f"NG  {label}: 引用が原文に見つかりません: 「{match.group(1)}」")
     return problems
 
 
-def check_body(label, body, texts, verses, corpus):
+def check_body(label, body, texts, verses, english):
     problems = 0
     for key in sorted(find_citations(body)):
         problem = check_key(key, texts, verses)
@@ -170,14 +193,17 @@ def check_body(label, body, texts, verses, corpus):
             problems += 1
             print(f"NG  {label}: {key}: {problem}")
     for line in body.splitlines():
-            for match in QUOTE.finditer(line):
-                quote = match.group(1) or match.group(2)
-                if len(quote.split()) < MIN_QUOTE_WORDS or not cites_checkable_source(line[match.end():]):
-                    continue
-                parts = [normalize(part).strip(" .,") for part in quote.split("...")]
-                if not all(part in corpus for part in parts if part):
-                    problems += 1
-                    print(f"NG  {label}: 引用が原文に見つかりません: \"{quote}\"")
+        for match in QUOTE.finditer(line):
+            quote = match.group(1) or match.group(2)
+            if len(quote.split()) < MIN_QUOTE_WORDS:
+                continue
+            sources = quotation_sources(line[match.end():])
+            if not sources:
+                continue
+            parts = [normalize(part).strip(" .,") for part in re.split(r"…+|\.\.\.", quote)]
+            if not quotation_matches(parts, sources, english):
+                problems += 1
+                print(f'NG  {label}: 引用が原文に見つかりません: "{quote}"')
     return problems
 
 
