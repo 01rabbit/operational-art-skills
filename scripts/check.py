@@ -5,7 +5,8 @@ skills/ holds the English skills and skills-ja/ the Japanese ones. Both must con
 pair must cite the same set of sources in its body (the Source section is not compared). A citation is one of:
 
   Handbook chapter     (Ch. 3)  （第3章）
-  Army doctrine        (ADP 3-0, 4-17)  (FM 3-12, 2-18; ADP 3-90, 4-6)
+  Army doctrine        (ADP 3-0, 4-17)  (FM 3-12, 2-18; ADP 3-90, 4-6)   paragraph number
+  Joint doctrine       (JP 5-0, IV-25)  (JP 5-0, J-1)                    page number
   Sun Tzu (Giles)      (Sunzi VI.28)  (Sunzi IV.1–2)
   Go Rin no Sho        (Go Rin no Sho, Fire: 枕をおさふる事)  （五輪書・火之巻「枕をおさふる事」）
 
@@ -33,7 +34,9 @@ CHAPTER_PATTERNS = [
 ]
 PARENTHESES = re.compile(r"[（(]([^()（）]*)[)）]")
 PUBLICATION = re.compile(r"^(ADP|FM|ATP|JP) (\d+(?:-\d+)*(?:\.\d+)?)$")
-PARAGRAPH = re.compile(r"^(\d+-\d+)(?:\s*[–-]\s*\d+-\d+)?(?: note)?$|^(?:Table|表) ?(\d+-\d+)$")
+PARAGRAPH = re.compile(
+    r"^((?:\d+|[IVX]+|[A-Z])-\d+)(?:\s*[–-]\s*(?:\d+|[IVX]+|[A-Z])-\d+)?(?: note)?$|^(?:Table|表) ?(\d+-\d+)$"
+)
 SUNZI = re.compile(r"Sunzi ([IVX]+)\.(\d+)")
 GORIN_SCROLLS = {"Earth": "地", "Water": "水", "Fire": "火", "Wind": "風", "Void": "空"}
 GORIN_EN = re.compile(r"Go Rin no Sho, (Earth|Water|Fire|Wind|Void): ([^)）;]+)")

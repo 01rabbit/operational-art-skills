@@ -1,6 +1,6 @@
 ---
 name: initiative-and-tempo
-description: Use when deciding how to gain and keep the initiative and how fast to move, such as setting the tempo of incident response, choosing when to act on incomplete information, exploiting a detection success, handling transitions between phases, or responding to a competitor's move, using current US Army doctrine, Sun Tzu, and Miyamoto Musashi's Go Rin no Sho.
+description: Use when deciding how to gain and keep the initiative and how fast to move, such as setting the tempo of incident response, choosing when to act on incomplete information, exploiting a detection success, handling transitions between phases, or responding to a competitor's move, using current US joint and Army doctrine, Sun Tzu, and Miyamoto Musashi's Go Rin no Sho.
 ---
 
 # Initiative and tempo
@@ -45,7 +45,7 @@ Application (by analogy): Most intrusions follow a sequence: reconnaissance, ini
 
 ## 4. Act to clarify, and do not mistake risk for gambling
 
-Doctrine is blunt: "When the immediate situation is unclear, commanders clarify it by action, not by sitting and gathering information" (ADP 5-0, 4-8). Waiting may increase uncertainty by giving the enemy time (ADP 5-0, 4-8). Mission command calls for the willingness to act on imperfect information (ADP 6-0, 2-12).
+Doctrine is blunt: "When the immediate situation is unclear, commanders clarify it by action, not by sitting and gathering information" (ADP 5-0, 4-8). Waiting may increase uncertainty by giving the enemy time (ADP 5-0, 4-8). Mission command calls for the willingness to act on imperfect information (ADP 6-0, 2-12). Joint doctrine adds that the volume of data can overwhelm planning, that a good timely decision with incomplete information may be better than waiting for everything, and that operational art helps a commander see the point of diminishing returns in collection and analysis (JP 5-0, IV-1).
 
 Doctrine also separates this from recklessness. Reasonably estimating and intentionally accepting risk is not gambling; gambling is staking an entire action on a single improbable event (ADP 5-0, 4-10). Commanders ask three questions: am I minimizing friendly losses, am I risking the success of the operation, am I minimizing civilian casualties and collateral damage (ADP 5-0, 4-10). Rapid tempo "should not degenerate into haste" (ADP 5-0, 4-14).
 
@@ -73,9 +73,9 @@ Application (by analogy): Moving from containment to recovery, handing an incide
 
 ## 8. Keep a reserve, and remake it when you use it
 
-Commanders size the reserve by uncertainty: "more uncertainty requires a larger reserve", and "Commanders who commit their reserve form a new one" (ADP 3-0, 3-40). Doctrine also notes that reasonable risk-taking includes accepting risk in supporting efforts to weight the main effort (ADP 3-0, 3-39).
+Commanders size the reserve by uncertainty: "more uncertainty requires a larger reserve", and "Commanders who commit their reserve form a new one" (ADP 3-0, 3-40). Doctrine also notes that reasonable risk-taking includes accepting risk in supporting efforts to weight the main effort (ADP 3-0, 3-39). When a force must pause to regenerate, the main drawback is the risk of forfeiting the initiative, so joint doctrine plans as few pauses as possible and alternates them among components to keep pressure on the opponent (JP 5-0, IV-39).
 
-Application (by analogy): A SOC that commits every analyst to the current incident has no reserve for the second one. Keep named people, retainer hours with an incident response firm, or a pre-approved budget as a reserve. When it is committed, decide at once what becomes the new reserve.
+Application (by analogy): A SOC that commits every analyst to the current incident has no reserve for the second one. Keep named people, retainer hours with an incident response firm, or a pre-approved budget as a reserve. When it is committed, decide at once what becomes the new reserve. In a long incident, rest the team in rotation rather than all at once, so that someone is always pressing the attacker.
 
 ## 9. Do not press a desperate opponent without thought
 
@@ -106,6 +106,7 @@ Mark each statement from doctrine or the classics with its source, and mark each
 
 ## Source
 
+- Joint Chiefs of Staff. JP 5-0 *Joint Planning* (1 December 2020). Cited by page.
 - Headquarters, Department of the Army. ADP 3-0 *Operations* (21 March 2025); ADP 3-90 *Offense and Defense* (31 July 2019); ADP 5-0 *The Operations Process* (31 July 2019); ADP 6-0 *Command and Control* (7 July 2026). Approved for public release; distribution is unlimited.
 - Sun Tzu, *The Art of War*, translated by Lionel Giles (1910). Public domain.
 - 宮本武蔵『五輪書』. Public domain. Checked against 国民思想叢書 必要篇 (1931), National Diet Library Digital Collections.

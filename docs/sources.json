@@ -6,16 +6,56 @@
     "url": "https://doi.org/10.1007/978-3-030-27279-1"
   },
   "doctrine": {
-    "ADP 2-0": {"title": "Intelligence", "date": "2026-10-01", "pin": "ARN47886"},
-    "ADP 3-0": {"title": "Operations", "date": "2025-03-21", "pin": "ARN43323"},
-    "ADP 3-13": {"title": "Information", "date": "2023-11-27", "pin": "ARN39736"},
-    "ADP 3-37": {"title": "Protection", "date": "2026-04-06", "pin": "ARN46285"},
-    "ADP 3-90": {"title": "Offense and Defense", "date": "2019-07-31", "pin": "ARN34828"},
-    "ADP 5-0": {"title": "The Operations Process", "date": "2019-07-31", "pin": "ARN18126"},
-    "ADP 6-0": {"title": "Command and Control", "date": "2026-07-07", "pin": "ARN47032"},
-    "FM 3-0": {"title": "Operations", "date": "2025-03-21", "pin": "ARN43326"},
-    "FM 3-12": {"title": "Cyberspace and Electromagnetic Warfare Operations", "date": "2025-09-17", "pin": "ARN45009"},
-    "FM 5-0": {"title": "Planning and Orders Production", "date": "2024-11-04", "pin": "ARN44590"}
+    "ADP 2-0": {
+      "title": "Intelligence",
+      "date": "2026-10-01",
+      "pin": "ARN47886"
+    },
+    "ADP 3-0": {
+      "title": "Operations",
+      "date": "2025-03-21",
+      "pin": "ARN43323"
+    },
+    "ADP 3-13": {
+      "title": "Information",
+      "date": "2023-11-27",
+      "pin": "ARN39736"
+    },
+    "ADP 3-37": {
+      "title": "Protection",
+      "date": "2026-04-06",
+      "pin": "ARN46285"
+    },
+    "ADP 3-90": {
+      "title": "Offense and Defense",
+      "date": "2019-07-31",
+      "pin": "ARN34828"
+    },
+    "ADP 5-0": {
+      "title": "The Operations Process",
+      "date": "2019-07-31",
+      "pin": "ARN18126"
+    },
+    "ADP 6-0": {
+      "title": "Command and Control",
+      "date": "2026-07-07",
+      "pin": "ARN47032"
+    },
+    "FM 3-0": {
+      "title": "Operations",
+      "date": "2025-03-21",
+      "pin": "ARN43326"
+    },
+    "FM 3-12": {
+      "title": "Cyberspace and Electromagnetic Warfare Operations",
+      "date": "2025-09-17",
+      "pin": "ARN45009"
+    },
+    "FM 5-0": {
+      "title": "Planning and Orders Production",
+      "date": "2024-11-04",
+      "pin": "ARN44590"
+    }
   },
   "doctrine_note": "Headquarters, Department of the Army. Approved for public release; distribution is unlimited. Works of the U.S. Government (17 U.S.C. 105). Retrieved from armypubs.army.mil in December 2026. Cited as (ADP 3-0, 4-17) = publication, paragraph number.",
   "sunzi": {
@@ -32,5 +72,12 @@
     "title": "重要電子計算機に対する不正な行為による被害の防止に関する法律（令和七年法律第四十二号）及び同整備法（令和七年法律第四十三号）",
     "detail": "Enacted May 2025. Public-private cooperation and access/neutralization measures in force from 2026-10-01; use of communications information scheduled for autumn 2027 (as reported in October 2026). Re-check before relying on it.",
     "url": "https://www.nids.mod.go.jp/publication/commentary/commentary394.html"
-  }
+  },
+  "joint_doctrine": {
+    "JP 5-0": {
+      "title": "Joint Planning",
+      "date": "2020-12-01"
+    }
+  },
+  "joint_doctrine_note": "Joint Chiefs of Staff. A work of the U.S. Government (17 U.S.C. 105). The copy used was obtained from a public U.S. Marine Corps website (safety.marines.mil); in December 2026 jcs.mil distributes joint publications only through JEL+ (CAC required). Cited by page, as (JP 5-0, IV-25)."
 }

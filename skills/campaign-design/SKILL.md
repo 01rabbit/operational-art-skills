@@ -1,6 +1,6 @@
 ---
 name: campaign-design
-description: Use when turning a security strategy or business goal into a sequence of operations over months or years, such as a multi-year security program, a detection engineering roadmap, a ransomware readiness campaign, or a market entry plan, using the operational art of current US Army doctrine, the Handbook of Military Sciences, Sun Tzu, and Go Rin no Sho.
+description: Use when turning a security strategy or business goal into a sequence of operations over months or years, such as a multi-year security program, a detection engineering roadmap, a ransomware readiness campaign, or a market entry plan, using the operational art of current US joint and Army doctrine, the Handbook of Military Sciences, Sun Tzu, and Go Rin no Sho.
 ---
 
 # Campaign design with operational art
@@ -30,13 +30,15 @@ Application (by analogy): A security program is rarely won by a single purchase.
 
 The end state is the set of required conditions that defines achievement of the commander's objectives (ADP 3-0, 4-8). Doctrine asks commanders to describe it explicitly for every operation, because otherwise "missions lack purpose, and operations lose focus" (ADP 3-0, 4-9). It also allows that the end state may change during an operation and should be reassessed (ADP 3-0, 4-10).
 
+Joint doctrine admits that strategic guidance can be vague, incomplete, outdated, or conflicting, and says that where it cannot be clarified, planners treat those areas as risk (JP 5-0, IV-3). It also notes that planning informs policy, not only the other way round (JP 5-0, IV-4).
+
 The Handbook adds a warning. Høiback points out that military planners do not always receive the what and the why from the political level, which makes the how hard to find, and that some problems are wicked (Ch. 3). Waiting for a perfect end state from leadership is wishful thinking.
 
 Application (by analogy): Do not write "improve security". Write conditions, for example "we can restore core business systems within 72 hours without paying a ransom" or "no account with access to customer data authenticates with a password alone". If leadership cannot state the end state, write your best version, show it to them, and record which conditions are assumptions.
 
 ## 3. Use the elements of operational art as a checklist of questions
 
-Doctrine lists ten elements: end state and conditions, center of gravity, decisive points, lines of operations and lines of effort, tempo, phasing and transitions, culmination, operational reach, basing, and risk (ADP 3-0, Table 4-1). Not all apply at every level (ADP 3-0, 4-7). The principles of joint operations are, in doctrine's own words, "not a checklist" (ADP 3-0, 4-28), and the elements should be treated the same way: as questions to ask, not boxes to fill.
+Joint doctrine calls operational design "a tool, not dogma" and says that not every element is required for every plan (JP 5-0, IV-2). Army doctrine lists ten elements: end state and conditions, center of gravity, decisive points, lines of operations and lines of effort, tempo, phasing and transitions, culmination, operational reach, basing, and risk (ADP 3-0, Table 4-1). Not all apply at every level (ADP 3-0, 4-7). The principles of joint operations are, in doctrine's own words, "not a checklist" (ADP 3-0, 4-28), and the elements should be treated the same way: as questions to ask, not boxes to fill.
 
 | Element | Doctrine (short) | Question for a security or business campaign (by analogy) |
 |---|---|---|
@@ -54,7 +56,9 @@ Doctrine lists ten elements: end state and conditions, center of gravity, decisi
 
 Doctrine warns that most enemy forces are adaptive, complex systems with several centers of gravity, and that destroying one is unlikely to settle the matter (ADP 3-0, 4-11). Decisive points help commanders pick objectives that lead to the end state (ADP 3-0, 4-13). Against a peer, doctrine looks for parts of the enemy that can be defeated in detail, because the whole cannot be attacked at once (ADP 3-0, 4-35).
 
-Application (by analogy): For an attacker group, list what it cannot operate without: initial access brokers, a specific remote management tool, a payment channel, a hosting provider. For your own organization, list the few systems whose loss ends your ability to respond: the identity provider, the backup system, out-of-band communications. Protect your own decisive points before you spend on anything else, and in CTI, look for the attacker's points that your partners or law enforcement could act on.
+JP 5-0 gives a way to break a center of gravity down into three parts. Critical capabilities are the primary abilities essential to the mission; critical requirements are the conditions, resources, and means a capability needs; critical vulnerabilities are the aspects of those requirements that are vulnerable to attack (JP 5-0, IV-25). Planners weigh how critical a vulnerability is against its accessibility, redundancy, and resiliency (JP 5-0, IV-25). They also test the result: if defeating the supposed center of gravity would not change the enemy's course of action, it was misidentified (JP 5-0, IV-25). Striking a center of gravity is not automatically the answer; it can cause escalation or fracture a system in ways the plan did not foresee (JP 5-0, IV-26). Because centers of gravity are usually well protected, commanders usually choose an indirect approach that works through critical vulnerabilities (JP 5-0, IV-33).
+
+Application (by analogy): For an attacker group, list what it cannot operate without: initial access brokers, a specific remote management tool, a payment channel, a hosting provider. Then break it down. A ransomware group's critical capability might be "encrypt and extort at scale"; its critical requirements, domain-wide privileges, an exfiltration channel, and affiliates who trust the payout; its critical vulnerabilities, reuse of the same tooling across victims and dependence on a few services. For your own organization, list the few systems whose loss ends your ability to respond: the identity provider, the backup system, out-of-band communications. Protect your own decisive points before you spend on anything else, and in CTI, look for the attacker's points that your partners or law enforcement could act on.
 
 ## 5. Scale does not decide whether operational art applies
 
@@ -82,7 +86,9 @@ Application (by analogy): After an incident is contained, the campaign is not ov
 
 Operational reach is limited by intelligence, protection, sustainment, endurance, and relative combat power, and its limit is the culminating point (ADP 3-0, 4-21). Commanders anticipate culmination and plan operational pauses if necessary (ADP 3-0, 4-21). Doctrine also notes that how well forces enter a conflict depends on decisions made during competition (ADP 3-0, 1-37), and that setting the theater matters most in peacetime, when friendly forces have the most time (ADP 3-0, 1-62).
 
-Application (by analogy): Plan where the team will run out of people, money, or attention, and plan the pause before you hit it. Do the preparation that only peacetime allows: contracts with incident response firms, legal agreements with suppliers, offline copies of runbooks, and exercises. During an incident there is no time left for these.
+JP 5-0 adds that phases should, as a rule, be defined by conditions rather than by dates (JP 5-0, IV-37). Operational pauses risk forfeiting the initiative, so they should be few; taking a pause before it is strictly necessary gives flexibility in its timing (JP 5-0, IV-39). And unlike forces or space, time cannot be recovered once it has passed (JP 5-0, IV-19).
+
+Application (by analogy): Plan where the team will run out of people, money, or attention, and plan the pause before you hit it. End phases when their conditions are met, not on a calendar date, and reconcile that with budget cycles explicitly. Do the preparation that only peacetime allows: contracts with incident response firms, legal agreements with suppliers, offline copies of runbooks, and exercises. During an incident there is no time left for these.
 
 ## Output
 
@@ -95,6 +101,7 @@ When you use this skill, return:
 5. Where culmination is likely and the planned pause
 6. How gains will be consolidated after each phase
 7. A short note on how each phase connects to the end state
+8. A final check: the plan reaches the end state at acceptable risk and does not foreclose future options (JP 5-0, IV-45)
 
 Mark each doctrinal statement with its source, and mark each application to security or business as "Application (by analogy)".
 
@@ -109,6 +116,7 @@ Mark each doctrinal statement with its source, and mark each application to secu
 ## Source
 
 - Headquarters, Department of the Army. ADP 3-0 *Operations* (21 March 2025); ADP 5-0 *The Operations Process* (31 July 2019). Approved for public release; distribution is unlimited.
+- Joint Chiefs of Staff. JP 5-0 *Joint Planning* (1 December 2020). Cited by page.
 - Sookermany, A. M. (ed.) *Handbook of Military Sciences*. Springer, 2026. https://doi.org/10.1007/978-3-030-27279-1 (CC BY 4.0). Chapters 3 and 10.
 - Sun Tzu, *The Art of War*, translated by Lionel Giles (1910). Public domain.
 - 宮本武蔵『五輪書』. Public domain. Checked against 国民思想叢書 必要篇 (1931), National Diet Library Digital Collections.

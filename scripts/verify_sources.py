@@ -3,7 +3,8 @@
 
 The source texts are not part of this repository. Put plain-text copies in one folder:
 
-  ADP3-0.txt, FM3-12.txt, ...   doctrine converted with pdftotext (file name = publication without spaces)
+  ADP3-0.txt, FM3-12.txt, JP5-0.txt ...   doctrine converted with pdftotext -layout
+                                          (file name = publication without spaces)
   SunTzu_Giles.txt              Giles translation, verses numbered "18. ..." under "CHAPTER <name>" lines
   Gorinsho.txt                  the text of Go Rin no Sho
   ch01.txt ... ch50.txt         Handbook chapters (optional)
@@ -81,6 +82,9 @@ def check_key(key, texts, verses):
         return "原文ファイルがありません"
     if paragraph.startswith("Table"):
         return None if paragraph in text else "表が見つかりません"
+    if publication.startswith("JP"):
+        footer = rf"(?m)^\s*(?:{re.escape(publication)}\s+)?{re.escape(paragraph)}(?:\s+{re.escape(publication)})?\s*$"
+        return None if re.search(footer, text) else "ページが見つかりません"
     return None if re.search(rf"(?m)^\s*{re.escape(paragraph)}\.\s", text) else "段落が見つかりません"
 
 

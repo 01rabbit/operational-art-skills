@@ -15,5 +15,6 @@
 | FM 3-12 | 13 | adversary-campaign-analysis, defense-in-depth |
 | FM 5-0 | 12 | operational-design-and-reframing |
 | Handbook of Military Sciences | 8 | adversary-campaign-analysis, campaign-design, operational-design-and-reframing |
+| JP 5-0 | 14 | adversary-campaign-analysis, campaign-design, initiative-and-tempo, operational-design-and-reframing |
 | 五輪書 | 14 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo, mission-command, operational-design-and-reframing |
 | 孫子（Giles 訳） | 18 | adversary-campaign-analysis, campaign-design, defense-in-depth, initiative-and-tempo, mission-command |

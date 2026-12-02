@@ -7,6 +7,7 @@ A set of Claude skills that applies operational art to cybersecurity and busines
 The skills draw on four kinds of sources and keep them apart:
 
 - Current US Army doctrine, read in December 2026: ADP 3-0 *Operations* (2025), ADP 5-0 *The Operations Process*, ADP 6-0 *Command and Control* (July 2026), ADP 3-90 *Offense and Defense*, ADP 3-37 *Protection* (2026), ADP 2-0 *Intelligence* (2026), ADP 3-13 *Information*, FM 3-0 *Operations* (2025), FM 5-0 *Planning and Orders Production* (2024), and FM 3-12 *Cyberspace and Electromagnetic Warfare Operations* (2025)
+- Joint doctrine: JP 5-0 *Joint Planning* (December 2020), for operational design, center-of-gravity analysis, and red teams
 - The *Handbook of Military Sciences* (Springer, 2026, CC BY 4.0), for the academic critique of operational art and of military cyber operations
 - Sun Tzu, *The Art of War*, in Lionel Giles's 1910 translation
 - Miyamoto Musashi, *Go Rin no Sho*, checked against a 1931 printed edition in the National Diet Library Digital Collections
@@ -31,6 +32,7 @@ Each skill separates what a source says from how it applies to security or busin
 | Source | Citation |
 |---|---|
 | Army doctrine | (ADP 3-0, 4-17) = publication, paragraph |
+| Joint doctrine | (JP 5-0, IV-25) = publication, page |
 | Handbook of Military Sciences | (Ch. 3) |
 | Sun Tzu | (Sunzi VI.28) = chapter VI, verse 28 in Giles's numbering |
 | Go Rin no Sho | (Go Rin no Sho, Fire: 枕をおさふる事) = scroll and section |
@@ -51,7 +53,7 @@ The skills treat offensive concepts as tools for understanding an opponent and f
 python3 scripts/verify_sources.py path/to/source-texts
 ```
 
-The doctrine was downloaded from armypubs.army.mil and converted with `pdftotext`. If a publication is revised, its paragraph numbers can change; the dates in [docs/sources.json](docs/sources.json) record which versions were read.
+The Army doctrine was downloaded from armypubs.army.mil and JP 5-0 from a public US Marine Corps website, and all were converted with `pdftotext -layout`. If a publication is revised, its paragraph numbers can change; the dates in [docs/sources.json](docs/sources.json) record which versions were read.
 
 ## Installation
 

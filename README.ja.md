@@ -7,6 +7,7 @@
 スキルは4種類の出典に基づき、それぞれを区別して書いています。
 
 - 米陸軍の現行ドクトリン（2026年12月時点で確認）: ADP 3-0 *Operations*（2025年）、ADP 5-0 *The Operations Process*、ADP 6-0 *Command and Control*（2026年7月）、ADP 3-90 *Offense and Defense*、ADP 3-37 *Protection*（2026年）、ADP 2-0 *Intelligence*（2026年）、ADP 3-13 *Information*、FM 3-0 *Operations*（2025年）、FM 5-0 *Planning and Orders Production*（2024年）、FM 3-12 *Cyberspace and Electromagnetic Warfare Operations*（2025年）
+- 統合ドクトリン: JP 5-0 *Joint Planning*（2020年12月）。作戦デザイン、重心分析、レッドチームに使っています
 - *Handbook of Military Sciences*（Springer、2026年、CC BY 4.0）。作戦術と軍のサイバー作戦に対する学術的な批判として使っています
 - 孫子『兵法』Lionel Giles 英訳（1910年）
 - 宮本武蔵『五輪書』。国立国会図書館デジタルコレクションの1931年の刊本で照合しました
@@ -31,6 +32,7 @@ Handbook 全体を扱う [military-sciences-skills](https://github.com/01rabbit/
 | 出典 | 引用の形 |
 |---|---|
 | 陸軍ドクトリン | （ADP 3-0, 4-17）＝文書名、段落番号 |
+| 統合ドクトリン | （JP 5-0, IV-25）＝文書名、ページ |
 | Handbook of Military Sciences | （第3章） |
 | 孫子 | （Sunzi VI.28）＝Giles 訳の第VI篇第28節 |
 | 五輪書 | （五輪書・火之巻「枕をおさふる事」）＝巻と項目 |
@@ -51,7 +53,7 @@ Handbook 全体を扱う [military-sciences-skills](https://github.com/01rabbit/
 python3 scripts/verify_sources.py 原文テキストのフォルダ
 ```
 
-ドクトリンは armypubs.army.mil から取得し、`pdftotext` でテキストにしました。文書が改訂されると段落番号が変わることがあります。どのバージョンを読んだかは [docs/sources.json](docs/sources.json) に記録しています。
+陸軍ドクトリンは armypubs.army.mil から、JP 5-0 は米海兵隊の公開サイトから取得し、いずれも `pdftotext -layout` でテキストにしました。文書が改訂されると段落番号が変わることがあります。どのバージョンを読んだかは [docs/sources.json](docs/sources.json) に記録しています。
 
 ## インストール
 

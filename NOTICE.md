@@ -14,6 +14,10 @@ Headquarters, Department of the Army: ADP 2-0 *Intelligence* (2026), ADP 3-0 *Op
 
 Each is marked "Approved for public release; distribution is unlimited." As works of the US Government they are not subject to copyright in the United States (17 U.S.C. 105). Third-party material reproduced in these publications with permission (for example, historical vignettes and epigraphs) is not used here. Citing these publications does not imply endorsement by the US Army or the Department of Defense.
 
+## US joint doctrine
+
+Joint Chiefs of Staff, JP 5-0 *Joint Planning* (1 December 2020). A work of the US Government, not subject to copyright in the United States (17 U.S.C. 105). The copy used was obtained from a public US Marine Corps website. In December 2026, jcs.mil distributes joint publications only through JEL+, which requires a CAC; this repository quotes short passages and cites pages, and does not redistribute the publication.
+
 ## Sun Tzu, The Art of War
 
 Translated by Lionel Giles, 1910. Public domain. Text consulted at Wikisource (https://en.wikisource.org/wiki/The_Art_of_War_(Giles)); the Chinese original consulted at Chinese Wikisource (孫子兵法).

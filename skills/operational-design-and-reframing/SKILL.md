@@ -1,11 +1,13 @@
 ---
 name: operational-design-and-reframing
-description: Use when a security or business situation needs to be understood before it can be planned, such as reviewing a defensive posture after a major incident, rethinking a SOC's role, or responding to a shift in the threat or the market, using the Army design methodology, planning pitfalls, assessment measures, and reframing indicators from current US Army doctrine.
+description: Use when a security or business situation needs to be understood before it can be planned, such as reviewing a defensive posture after a major incident, rethinking a SOC's role, or responding to a shift in the threat or the market, using joint operational design, the Army design methodology, planning pitfalls, assessment measures, and reframing indicators from current US joint and Army doctrine.
 ---
 
 # Operational design and reframing
 
 Army doctrine separates two kinds of planning. Conceptual planning works out the environment, the problem, and the broad approach; detailed planning turns that approach into a complete plan (ADP 5-0, 2-85–2-86). The Army design methodology (ADM) is the tool for the first: a methodology for applying critical and creative thinking to understand, visualize, and describe problems and approaches to solving them (ADP 5-0, 2-89). Doctrine says there is no single prescribed set of steps, and that the activities are iterative (ADP 5-0, 2-89).
+
+Joint doctrine describes the same work as operational design, "the analytical framework that underpins planning" (JP 5-0, IV-1). Its general methodology has nine steps: understand the strategic direction and guidance, the strategic environment, and the operational environment; define the problem; identify the assumptions needed to continue planning; develop options (the operational approach); identify decisions and decision points; refine the approach; and develop planning and assessment guidance (JP 5-0, IV-2–IV-3). Earlier work is revisited as later decisions change it (JP 5-0, IV-3).
 
 This skill follows the ADM activities in FM 5-0 and adds what doctrine says about planning pitfalls, assessment, and reframing. Doctrine is stated as doctrine; carrying it over to security and business is marked "Application (by analogy)".
 
@@ -23,6 +25,8 @@ Doctrine advises ADM when problems are hard to identify, the end state is unclea
 ## 1. Frame the environment
 
 An operational environment is a cognitive tool, not limited to the physical boundaries of an assigned area (FM 5-0, 4-39). Framing it answers questions such as what is going on, why the situation developed, who the relevant actors are, what their strengths, weaknesses, and relationships are, what causes tension among them, why the situation is undesirable, and what future conditions need to exist for success (FM 5-0, 4-39). The product describes both the current state and the desired state (FM 5-0, 4-40). The activities include understanding higher guidance, projecting how the environment may trend, and discerning the desired future states of other actors (FM 5-0, 4-40).
+
+Joint doctrine adds that guidance from above is often vague, incomplete, outdated, or conflicting; planners condense it into a concise statement, keep asking for clarification, and treat what stays unclear as risk (JP 5-0, IV-3).
 
 Application (by analogy): For a security posture review, the relevant actors include attacker groups, but also the business units that own the systems, suppliers, regulators, insurers, and your own IT department. Write down what each one wants. The desired states of other actors explain many failures that a purely technical review misses.
 
@@ -77,9 +81,9 @@ Application (by analogy): Write reframing indicators for your security program a
 
 ## 8. Use red teams against your own thinking
 
-Doctrine uses red teams to help staffs avoid groupthink, mirror imaging, cultural missteps, and tunnel vision, and to challenge assumptions (ADP 5-0, 1-70). Critical thinking helps commanders counter their biases (ADP 5-0, 1-66). Musashi's instruction to "become the enemy", putting yourself in the opponent's place to think (Go Rin no Sho, Fire: 敵になると云ふ事), points the same way.
+JP 5-0 defines a red team as an organizational element of trained members that provides "an independent capability to fully explore alternatives in plans and operations" from the perspective of adversaries and others (JP 5-0, J-1). Red teams counter institutional and individual bias and explore unintended consequences (JP 5-0, J-1), and their most effective use in planning is normally during mission analysis (JP 5-0, J-2). In center-of-gravity analysis, joint doctrine warns against ascribing to the threat the attitudes and values of one's own side; a rational decision from the threat's perspective may look irrational from ours (JP 5-0, IV-24). Army doctrine uses red teams to help staffs avoid groupthink, mirror imaging, cultural missteps, and tunnel vision, and to challenge assumptions (ADP 5-0, 1-70). Critical thinking helps commanders counter their biases (ADP 5-0, 1-66). Musashi's instruction to "become the enemy", putting yourself in the opponent's place to think (Go Rin no Sho, Fire: 敵になると云ふ事), points the same way.
 
-Application (by analogy): A penetration test checks systems. A red team in the doctrinal sense also checks the plan: it asks how an attacker, a regulator, or a key customer would see the operational approach. See adversary-campaign-analysis for reading the attacker's side.
+Application (by analogy): A penetration test checks systems. A red team in the doctrinal sense also checks the plan: it asks how an attacker, a regulator, or a key customer would see the operational approach. Bring it in at the start, when the problem is being framed, rather than to review a finished plan. See adversary-campaign-analysis for reading the attacker's side.
 
 ## Output
 
@@ -104,6 +108,7 @@ Mark each doctrinal statement with its source, and mark each application as "App
 ## Source
 
 - Headquarters, Department of the Army. ADP 5-0 *The Operations Process* (31 July 2019); FM 5-0 *Planning and Orders Production* (4 November 2024). Approved for public release; distribution is unlimited.
+- Joint Chiefs of Staff. JP 5-0 *Joint Planning* (1 December 2020). Cited by page.
 - Sookermany, A. M. (ed.) *Handbook of Military Sciences*. Springer, 2026. https://doi.org/10.1007/978-3-030-27279-1 (CC BY 4.0). Chapters 47–50 (via wicked-problem-design).
 - 宮本武蔵『五輪書』. Public domain. Checked against 国民思想叢書 必要篇 (1931), National Diet Library Digital Collections.
 - The applications to cybersecurity and business are this repository's own analogies, not statements of the sources.
